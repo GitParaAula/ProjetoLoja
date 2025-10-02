@@ -22,6 +22,7 @@ namespace ProjetoLoja.Controllers
         }
 
         //INTERFACE É UMA REPRESENTAÇAO DO RESULTADO (TELA)
+        [HttpGet]
         public IActionResult Login()
         {
             //RETORNA A PAGINA INDEX
