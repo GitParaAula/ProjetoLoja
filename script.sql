@@ -23,3 +23,5 @@ emailCli varchar(40) not null
 
 SELECT * FROM Usuario;
 SELECT * FROM Cliente;
+
+insert into usuario (nome,email,senha) values ('City','admin@gmail.com','123456');
