@@ -7,7 +7,6 @@ USE dbloja;
 -- CRIANDO AS TABELAS DO BANCO DE DADDOS
 CREATE TABLE Usuario(
 id int primary key auto_increment,
-nome varchar(40) not null,
 email varchar(40) not null,
 senha varchar(40) not null
 );
@@ -24,4 +23,4 @@ emailCli varchar(40) not null
 SELECT * FROM Usuario;
 SELECT * FROM Cliente;
 
-insert into usuario (nome,email,senha) values ('City','admin@gmail.com','123456');
+insert into usuario (email,senha) values ('admin@gmail.com','123456');
