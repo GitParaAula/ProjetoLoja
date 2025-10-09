@@ -1,6 +1,7 @@
 ﻿//IMPORTANDO PACOTES PARA UTILIZAR NO PROJETO
 using Microsoft.AspNetCore.Mvc;
 using ProjetoLoja.Repositorio;
+using ProjetoLoja.Models;
 
 //DEFINE O NOME E AONDE A CLASSE ESTA LOCALIZADA, NAMESPACE AJUDA A ORGANIZAR O CODIGO
 //E EVITAR CONFLITOS DE NOMES
@@ -42,6 +43,26 @@ namespace ProjetoLoja.Controllers
 
 
             //RETORNA A PAGINA INDEX
+            return View();
+        }
+        //Cadastro
+
+        //httpget pega os dados do servidor
+        public IActionResult Cadastro()
+        {
+            return View();
+        }
+
+        //requisição para enviar os dados para o servidor
+        [HttpPost]
+        public IActionResult Cadastro(Usuario usuario)
+        {
+            if (ModelState.IsValid)
+            {
+                _usuarioRepositorio.AdicionarUsuario(usuario);
+                return RedirectToAction("Login");
+            }
+
             return View();
         }
     }

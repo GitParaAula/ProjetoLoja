@@ -8,6 +8,31 @@ namespace ProjetoLoja.Repositorio
         // Declara um campo privado somente leitura para armazenar a string de conexão com o MySQL.
         private readonly string _conexaoMySQL = configuration.GetConnectionString("ConexaoMySQL");
 
+        //Metodo para cadastrar usuario
+
+        public void AdicionarUsuario(Usuario usuario)
+        {
+            using(var conexao = new MySqlConnection(_conexaoMySQL))
+            {
+                //ABRINDO A CONEXÃO COM O BANCO DE DADOS
+                conexao.Open();
+                //CRIA UMA VARIAVEL QUE VAI RECEBER O METODO CRIAR COMANDO
+                var cmd = conexao.CreateCommand();
+                //CRIA UM NOVO COMANDO MYSQL PARA INSERIR OS DADOS NA TABELA USUARIO
+                cmd.CommandText = "INSERT INTO Usuario (email,senha)Values(@email,@senha)";
+                //ADICIONA O PARAMETRO PARA O EMAIL,E DEFINE O SEU TIPO
+                cmd.Parameters.Add("@email", MySqlDbType.VarChar).Value = usuario.Email;
+                //ADICIONA O PARAMETRO PARA O SENHA ,E DEFINE O SEU TIPO
+                cmd.Parameters.Add("@senha", MySqlDbType.VarChar).Value = usuario.Senha;
+                //EXECUTA O COMANDO SQL E INSERE OS DADOS E RETORNA AS LINHAS AFETADAS
+                cmd.ExecuteNonQuery();
+                //FECHA A CONEXÃO COM O BANCO DE DADOS
+                conexao.Close();
+            }
+        }
+
+        //Metodo para buscar todos usuarios
+
         public Usuario ObterUsuario(string email)
         {
             // Cria uma nova instância da conexão MySQL dentro de um bloco 'using'.
